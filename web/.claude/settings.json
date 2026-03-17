@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx prisma:*)",
+      "Bash(npx tsc:*)",
+      "Bash(find /home/moses/Desktop/farm-bridge/web -path \"*/\\(main\\)/page.tsx\" -o -path \"*/\\(main\\)/layout.tsx\")"
+    ]
+  }
+}

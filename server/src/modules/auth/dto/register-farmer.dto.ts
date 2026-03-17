@@ -32,4 +32,16 @@ export class RegisterFarmerDto {
   @IsOptional()
   @IsString()
   phoneNumber?: string;
+
+  @ApiProperty({ example: 'Sunrise Harvest Farm', required: false })
+  @IsOptional()
+  @IsString()
+  @MinLength(2)
+  @MaxLength(100)
+  farmName?: string;
+
+  @ApiProperty({ example: 'Kigali, Rwanda', required: false })
+  @IsOptional()
+  @IsString()
+  farmLocation?: string;
 }

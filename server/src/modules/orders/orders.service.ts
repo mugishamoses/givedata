@@ -152,25 +152,23 @@ export class OrdersService {
       ...(status && { status }),
     };
 
-    const [orders, total] = await Promise.all([
-      this.prisma.order.findMany({
-        where,
-        skip,
-        take: limit,
-        orderBy: { createdAt: 'desc' },
-        include: {
-          buyer: { select: { id: true, name: true, avatarUrl: true } },
-          farmer: { select: { id: true, name: true, avatarUrl: true } },
-          session: {
-            include: {
-              product: { select: { id: true, name: true, images: true } },
-            },
+    const orders = await this.prisma.order.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy: { createdAt: 'desc' },
+      include: {
+        buyer: { select: { id: true, name: true, avatarUrl: true } },
+        farmer: { select: { id: true, name: true, avatarUrl: true } },
+        session: {
+          include: {
+            product: { select: { id: true, name: true, images: true } },
           },
-          address: true,
         },
-      }),
-      this.prisma.order.count({ where }),
-    ]);
+        address: true,
+      },
+    });
+    const total = await this.prisma.order.count({ where });
 
     return {
       data: orders,

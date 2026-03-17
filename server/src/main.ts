@@ -73,11 +73,19 @@ async function bootstrap() {
     });
   }
 
-  const port = process.env.PORT || 3001;
+  const port = parseInt(String(process.env.PORT ?? '3001'), 10);
+
+  if (process.env.NODE_ENV !== 'production' && port !== 3001) {
+    throw new Error(
+      `[Bootstrap] Port lock violation: server must run on 3001 in development, got ${port}. ` +
+        `Set PORT=3003 or unset PORT entirely.`,
+    );
+  }
+
   await app.listen(port);
-  console.log(`🚀 Farm-Bridge API running on http://localhost:${port}/api`);
+  console.log(`Farm-Bridge API running on http://localhost:${port}/api`);
   if (process.env.NODE_ENV !== 'production') {
-    console.log(`📖 Swagger docs: http://localhost:${port}/api/docs`);
+    console.log(`Swagger docs: http://localhost:${port}/api/docs`);
   }
 }
 

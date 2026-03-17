@@ -44,16 +44,16 @@ export class NotificationsService {
       ...(unreadOnly && { isRead: false }),
     };
 
-    const [notifications, total, totalUnread] = await Promise.all([
-      this.prisma.notification.findMany({
-        where,
-        skip,
-        take: limit,
-        orderBy: { createdAt: 'desc' },
-      }),
-      this.prisma.notification.count({ where }),
-      this.prisma.notification.count({ where: { userId, isRead: false } }),
-    ]);
+    const notifications = await this.prisma.notification.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy: { createdAt: 'desc' },
+    });
+    const total = await this.prisma.notification.count({ where });
+    const totalUnread = await this.prisma.notification.count({
+      where: { userId, isRead: false },
+    });
 
     return {
       data: notifications,
